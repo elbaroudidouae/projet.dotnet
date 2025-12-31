@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidaritéLive</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Custom Header Section -->
+    <header class="custom-header-container">
+        <div class="container d-flex justify-content-between align-items-center">
+            <!-- Brand Logo Left -->
+            <a href="#" class="brand-title" onclick="showPage('home')">
+                <i class="fas fa-hand-holding-heart fa-lg"></i> SolidaritéLive
+            </a>
+
+            <!-- Navigation Right (Icons + Text) -->
+            <nav id="topHeaderNav" class="d-flex align-items-center gap-3">
+                <!-- JS Populated using .nav-link-custom -->
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="min-height: 60vh;">
+
+        <!-- === PAGE: HOME === -->
+        <div id="home" class="page active">
+
+            <h1 class="text-center text-success mb-5 bg-white py-3 rounded shadow-sm" style="margin-top: -10px;">
+                Bienvenue sur SolidaritéLive !</h1>
+
+            <!-- About Section (Green Box) -->
+            <section class="highlight-box">
+                <h2 class="section-title text-center mb-4">À propos de SolidaritéLive</h2>
+                <div class="text-muted text-center" style="font-size: 1.05rem; line-height: 1.8;">
+                    <p class="mb-3">SolidaritéLive est une plateforme engagée qui vise à rapprocher les cœurs généreux
+                        et les causes qui comptent. Que ce soit à travers des dons en argent, en vêtements ou en
+                        nourriture, chaque geste contribue à faire une réelle différence dans la vie des plus démunis.
+                    </p>
+                    <p class="mb-3">Grâce à notre système de gestion d’événements, vous pouvez facilement vous inscrire
+                        à des campagnes de solidarité, participer à des actions bénévoles ou suivre vos contributions
+                        passées dans votre espace personnel. Notre objectif est de simplifier l'engagement et de
+                        valoriser chaque participation, petite ou grande.</p>
+                    <p class="mb-0">Rejoignez-nous dès aujourd’hui et devenez acteur d’un changement positif dans votre
+                        communauté. Ensemble, construisons un monde plus solidaire, un don à la fois.</p>
+                </div>
+            </section>
+
+            <!-- Admin Quick Actions -->
+            <div id="homeAdminActions" class="text-center mb-4" style="display:none;">
+                <button onclick="showPage('make-don')" class="btn btn-primary me-2">
+                    <i class="fas fa-plus"></i> Ajouter un Don
+                </button>
+                <button onclick="showPage('admin-create-event')" class="btn btn-success">
+                    <i class="fas fa-calendar-plus"></i> Ajouter un Événement
+                </button>
+            </div>
+
+            <!-- Photos Section (Green Box) -->
+            <section id="photos" class="highlight-box mt-4">
+                <h2 class="section-title">Photos</h2>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="bg-white d-flex align-items-center justify-content-center rounded shadow-sm"
+                            style="height: 200px; overflow:hidden;">
+                            <img src="images/photo1.jpg"
+                                onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300/e8f5e9/2e7d32?text=Mettre+photo1.jpg+ici';"
+                                alt="Activité 1" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-white d-flex align-items-center justify-content-center rounded shadow-sm"
+                            style="height: 200px; overflow:hidden;">
+                            <img src="images/photo2.jpg"
+                                onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300/e8f5e9/2e7d32?text=Mettre+photo2.jpg+ici';"
+                                alt="Activité 2" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="bg-white d-flex align-items-center justify-content-center rounded shadow-sm"
+                            style="height: 200px; overflow:hidden;">
+                            <img src="images/photo3.jpg"
+                                onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300/e8f5e9/2e7d32?text=Mettre+photo3.jpg+ici';"
+                                alt="Activité 3" style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DONS Section -->
+            <h2 class="section-title mt-5">Nos Dons</h2>
+            <div id="homeDonsList" class="row">
+                <!-- JS will populate cards here -->
+                <div class="col-12 text-center p-5">
+                    <i class="fas fa-spinner fa-spin fa-2x text-success"></i>
+                </div>
+            </div>
+
+            <!-- EVENTS Section -->
+            <h2 class="section-title mt-5">Nos Événements</h2>
+            <div id="homeEventsList" class="row">
+                <!-- JS will populate cards here -->
+                <div class="col-12 text-center p-5">
+                    <i class="fas fa-spinner fa-spin fa-2x text-success"></i>
+                </div>
+            </div>
+
+            <!-- TESTIMONIALS Section (Green Box) -->
+            <section class="highlight-box mt-5">
+                <h2 class="section-title">Ce que disent nos membres</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="testimonial-card-custom h-100">
+                            <p class="testimonial-text">"Une expérience incroyable ! L'équipe est formidable et toujours
+                                prête à aider."</p>
+                            <span class="testimonial-author">Marie Dupont</span>
+                            <small class="text-muted">Donatrice régulière</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="testimonial-card-custom h-100">
+                            <p class="testimonial-text">"Grâce à SolidaritéLive, j'ai pu participer à des événements qui
+                                ont changé ma vie."</p>
+                            <span class="testimonial-author">Jean Martin</span>
+                            <small class="text-muted">Bénévole actif</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="testimonial-card-custom h-100">
+                            <p class="testimonial-text">"Une plateforme fiable et engagée. Je recommande vivement !"</p>
+                            <span class="testimonial-author">Sophie Lemoine</span>
+                            <small class="text-muted">Partenaire associatif</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- === PAGE: LOGIN === -->
+        <div id="login" class="page">
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-5">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-success text-white text-center py-3">
+                            <h4 class="mb-0">Connexion</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="loginForm" onsubmit="handleLogin(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" id="loginEmail" class="form-control"
+                                            placeholder="exemple@email.com" required>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Mot de passe</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" id="loginPassword" class="form-control"
+                                            placeholder="Votre mot de passe" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success-custom w-100">Se connecter</button>
+                            </form>
+                            <p id="loginError" class="text-danger mt-3 text-center fw-bold"></p>
+                            <div class="text-center mt-3">
+                                <a href="#" onclick="showPage('register')" class="text-decoration-none text-muted">Pas
+                                    encore de compte ? Inscrivez-vous</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === PAGE: REGISTER === -->
+        <div id="register" class="page">
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-success text-white text-center py-3">
+                            <h4 class="mb-0">Inscription</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="registerForm" onsubmit="handleRegister(event)">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Prénom</label>
+                                        <input type="text" id="regFirstName" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Nom</label>
+                                        <input type="text" id="regLastName" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" id="regEmail" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Téléphone</label>
+                                    <input type="tel" id="regPhone" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Mot de passe</label>
+                                    <input type="password" id="regPassword" class="form-control" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Rôle</label>
+                                    <select id="regRole" class="form-select" required>
+                                        <option value="User">Utilisateur</option>
+                                        <option value="Admin">Administrateur</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-success-custom w-100">S'inscrire</button>
+                            </form>
+                            <p id="registerError" class="text-danger mt-3 text-center fw-bold"></p>
+                            <div class="text-center mt-3">
+                                <a href="#" onclick="showPage('login')" class="text-decoration-none text-muted">Déjà
+                                    inscrit ? Connectez-vous</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === PAGE: DASHBOARD (ADMIN) === -->
+        <div id="dashboard" class="page">
+            <h2 class="mb-4 pt-3 text-success">Tableau de bord</h2>
+            <div id="dashboardContent"></div>
+        </div>
+
+        <!-- === PAGE: MES DONS (ADMIN/USER) === -->
+        <div id="dons" class="page">
+            <h2 class="mb-4 pt-3 text-success">Dons</h2>
+            <div class="mb-3 text-end">
+                <button onclick="showPage('make-don')" class="btn btn-success-custom"><i class="fas fa-plus"></i> Faire
+                    un nouveau don</button>
+            </div>
+            <div id="donsContent"></div>
+        </div>
+
+        <!-- === PAGE: MESSAGES (ADMIN) === -->
+        <div id="messages" class="page">
+            <h2 class="msg-title-header"><i class="fas fa-inbox"></i> Boîte de Réception</h2>
+            <div id="messagesPageContent"></div>
+        </div>
+
+        <!-- === PAGE: REPLY (ADMIN) === -->
+        <div id="admin-reply" class="page">
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-success text-white">Répondre au message</div>
+                        <div class="card-body p-4">
+                            <div class="alert alert-light border mb-4" id="messageToReplyPreview"></div>
+                            <form id="replyForm" onsubmit="handleReplySubmit(event)">
+                                <input type="hidden" id="replyMessageId">
+                                <div class="mb-3">
+                                    <textarea id="replyContent" class="form-control" placeholder="Votre réponse"
+                                        rows="5" required></textarea>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" onclick="showPage('dashboard')"
+                                        class="btn btn-outline-secondary">Annuler</button>
+                                    <button type="submit" class="btn btn-success-custom">Envoyer la réponse</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === PAGE: CONTACT === -->
+        <div id="contact" class="page">
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-success text-white py-3">
+                            <h5 class="mb-0"><i class="fas fa-envelope me-2"></i> Contactez-nous</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Sujet</label>
+                                    <input type="text" id="contactSubject" class="form-control"
+                                        placeholder="Sujet de votre message" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Message</label>
+                                    <textarea id="contactMessage" class="form-control" placeholder="Votre message..."
+                                        rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success-custom w-100"><i
+                                        class="fas fa-paper-plane"></i> ENVOYER LE MESSAGE</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === PAGE: MON ESPACE === -->
+        <div id="profile" class="page">
+            <h2 class="mb-4 pt-3 text-success">Mon Espace</h2>
+            <div id="profileContent"></div>
+        </div>
+
+        <!-- === PAGE: EVENTS LIST  === -->
+        <div id="events" class="page">
+            <h2 class="mb-4 pt-3 text-success">Événements</h2>
+            <div id="eventsContent"></div>
+        </div>
+
+        <!-- === PAGE: CREATE/EDIT DON === -->
+        <div id="make-don" class="page">
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-success text-white">Faire un don</div>
+                        <div class="card-body p-4">
+                            <form id="makeDonForm" onsubmit="handleDonSubmit(event)">
+                                <input type="hidden" id="donId" value="">
+                                <div class="mb-3">
+                                    <label class="form-label">Titre</label>
+                                    <input type="text" id="donTitle" class="form-control"
+                                        placeholder="Ex: Dons de vêtements" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea id="donDescription" class="form-control" placeholder="Détails du don..."
+                                        rows="3"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Montant (€)</label>
+                                    <input type="number" id="donAmount" class="form-control" placeholder="0.00"
+                                        step="0.01" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Catégorie</label>
+                                    <input type="text" id="donCategory" class="form-control"
+                                        placeholder="Ex: Vêtements, Alimentation">
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <button type="button" onclick="showPage('home')"
+                                        class="btn btn-outline-secondary">Annuler</button>
+                                    <button type="submit" class="btn btn-success-custom">Valider</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- === PAGE: CREATE EVENT === -->
+        <div id="admin-create-event" class="page">
+            <div class="row justify-content-center mt-4">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-header bg-success text-white">Créer un événement</div>
+                        <div class="card-body p-4">
+                            <form id="createEventForm" onsubmit="handleCreateEventSubmit(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Titre</label>
+                                    <input type="text" id="eventTitle" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea id="eventDescription" class="form-control" rows="3"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Lieu</label>
+                                    <input type="text" id="eventLocation" class="form-control" required>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Date</label>
+                                        <input type="date" id="eventDate" class="form-control" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Participants Max</label>
+                                        <input type="number" id="eventMaxParticipants" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-3">
+                                    <button type="button" onclick="showPage('home')"
+                                        class="btn btn-outline-secondary">Annuler</button>
+                                    <button type="submit" class="btn btn-primary">Créer</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Solid Green Footer -->
+    <footer class="custom-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>À propos</h5>
+                    <p>SolidaritéLive est une plateforme de solidarité connectant donateurs et bénéficiaires pour un
+                        impact social positif.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+                        <li class="auth-required"><a href="#" onclick="showPage('contact')">Contact</a></li>
+                        <li class="auth-required"><a href="#" onclick="showPage('profile')">Mon espace</a></li>
+                        <li class="auth-required"><a href="#" onclick="showPage('make-don')">Faire un don</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope me-2"></i> contact@solidaritelive.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2025 SolidaritéLive. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
